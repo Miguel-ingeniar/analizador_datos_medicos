@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#143a5c"><title>Entendiendo sus resultados · Caso ejemplo (v2)</title><style>
+:root{--bg:#fbf8f3;--primary:#235f66;--accent:#f08a65;--card:#ffffff;--line:#eadfd0;--text:#2b2b2b;--muted:#7a7468;
+--callout:#e7f3f2;--h2:44px;--h3:27px;--body:24.5px;--tbl:22px}
+.slide{padding:48px 70px 56px}
+.slide.cover{background:linear-gradient(135deg,#235f66,#2e8089 65%,#5aa7a8);color:#fff;padding:0 100px;--cp:100px}
+.slide.cover.active{display:flex;flex-direction:column;justify-content:center}
+.cover .tag{font-size:22px;letter-spacing:1px;color:#ffe3d6;margin-bottom:16px}
+.cover h1{font-size:72px;line-height:1.05;margin-bottom:22px}
+.cover .sub{font-size:30px;color:#eaf6f5;margin-bottom:44px;max-width:900px;line-height:1.3}
+.cover .fine{font-size:19px;color:#d4ecea;border-top:1px solid rgba(255,255,255,.35);padding-top:16px}
+.step{display:flex;gap:18px;align-items:flex-start}
+.num{flex:none;width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.card.big{padding:18px 24px}
+.card.big h3{font-size:27px}.card.big p{font-size:22.5px;line-height:1.38}
+.tagline{display:inline-block;background:#fde6dc;color:#a3411b;border-radius:14px;padding:2px 14px;font-size:18px;font-weight:700;margin-bottom:8px}
+.good{background:#dff1e6;color:#1d6a3c}
+.arrow{align-self:center;font-size:44px;color:var(--accent)}
+.q{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+.q .num{width:44px;height:44px;font-size:23px}.q p{font-size:23px;line-height:1.35;padding-top:5px}
+dl.gl{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+dl.gl div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 16px}
+dl.gl dt{font-size:23px;font-weight:700;color:var(--primary)}dl.gl dd{font-size:20px;line-height:1.28;margin-top:2px}
+.warn{background:#fff1ec;border:2px solid #f3b9a3;border-radius:16px;padding:20px 26px}
+.urg{background:#fdeaea;border:2px solid #e8a4a4;border-radius:16px;padding:20px 26px}
+.warn h3,.urg h3{font-size:30px;margin-bottom:8px}.warn h3{color:#a3411b}.urg h3{color:#a32121}
+.warn li,.urg li{font-size:24px}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#0f1720;overflow:hidden;font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:var(--text);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;
+  transform:translate(-50%,-50%) scale(var(--s,1))}
+.slide{position:absolute;inset:0;display:none;background:var(--bg);overflow:hidden;padding:48px 64px 56px}
+.slide.active{display:block}
+.slide h2{font-size:var(--h2);font-weight:700;color:var(--primary);line-height:1.15;letter-spacing:-.2px}
+.slide .bar{width:84px;height:6px;border-radius:3px;background:var(--accent);margin:12px 0 22px}
+.foot{position:absolute;left:64px;right:64px;bottom:12px;font-size:12.5px;color:var(--muted)}
+.foot .fl{display:flex;justify-content:space-between}
+.credit{font-size:12.5px;color:#7a7468;margin-top:3px}
+.slide.cover .credit{position:absolute;left:0;right:0;bottom:16px;padding:0 var(--cp,90px);margin:0;color:rgba(255,255,255,.8)}
+.content{position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.card h3{font-size:var(--h3);color:var(--primary);margin-bottom:6px;line-height:1.2}
+.card p,.card li{font-size:var(--body);line-height:1.35}
+ul.b{list-style:none}
+ul.b li{position:relative;padding-left:20px;margin:7px 0;font-size:var(--body);line-height:1.35}
+ul.b li:before{content:"";position:absolute;left:2px;top:.58em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+table.t{width:100%;border-collapse:collapse;font-size:var(--tbl)}
+table.t th{background:var(--primary);color:#fff;text-align:left;padding:9px 12px;font-weight:600}
+table.t td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.3}
+table.t tr:nth-child(even) td{background:var(--card)}
+.chip{display:inline-block;padding:2px 11px;border-radius:12px;font-size:.88em;font-weight:600;white-space:nowrap}
+.alta{background:#d7efe9;color:#0b5f52}.media{background:#fdebc8;color:#8a5a00}.baja{background:#e6e8ec;color:#4a5260}
+.callout{border-left:6px solid var(--accent);background:var(--callout);border-radius:8px;padding:12px 18px;font-size:var(--body);line-height:1.4}
+.small{font-size:14px;color:var(--muted)}
+b{font-weight:700}
+#ui{position:fixed;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:14px;align-items:center;z-index:10;color:#cbd5e1;font-size:14px}
+#ui button{background:#1f2a37;color:#e5e7eb;border:1px solid #374151;border-radius:8px;padding:6px 16px;cursor:pointer;font-size:14px}
+#ui button:hover{background:#2b3a4c}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{height:auto;background:#fff;overflow:visible}
+  #stage{position:static;transform:none;width:auto;height:auto}
+  .slide{position:relative;display:block;width:1280px;height:720px;break-after:page;page-break-after:always}
+  .slide.cover{display:flex;flex-direction:column;justify-content:center}
+  #ui{display:none}
+}
+
+#prog{display:none;position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+#ui .ic{display:none}
+
+@media screen and (max-width:1000px),screen and (max-height:520px){
+:root{--h2:30px;--h3:21px;--body:18.5px;--bodyM:18.5px;--tbl:17px;--k:.8;--page:#efe8dc}
+html{height:auto;-webkit-text-size-adjust:100%}
+body{height:auto;overflow:auto;overflow-x:hidden;background:var(--page);padding-bottom:84px}
+#stage{position:static;transform:none;width:auto;height:auto}
+.slide,.slide.active{position:relative;inset:auto;width:auto;height:auto;display:block;margin:12px;padding:26px 20px 16px;
+  border-radius:18px;box-shadow:0 2px 12px rgba(0,0,0,.12);scroll-margin-top:10px}
+.slide.cover,.slide.cover.active{display:flex;flex-direction:column;justify-content:center;min-height:560px;min-height:calc(100svh - 24px);padding:44px 24px 20px}
+.slide h2{font-size:var(--h2);line-height:1.18}
+.slide .bar{width:64px;height:5px;margin:8px 0 16px}
+.foot{position:static;margin-top:18px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.35}
+.foot .fl{flex-direction:column-reverse;gap:2px}
+.credit{font-size:11.5px;line-height:1.35}
+.slide.cover .credit{position:static;margin:30px 0 0;padding:0;font-size:12px}
+.cover h1{font-size:clamp(32px,9.5vw,46px);margin-bottom:14px}
+.cover .tag{font-size:13px;margin-bottom:12px}
+.cover .sub{font-size:19px;margin-bottom:26px;max-width:none}
+.cover .fine{font-size:13.5px;max-width:none}
+.grid{gap:12px!important}
+.grid.g2,.grid.g3{grid-template-columns:1fr!important}
+.grid.g4{grid-template-columns:1fr 1fr!important}
+.grid.g4[style*="grid-auto-rows"]{grid-template-columns:1fr!important;grid-auto-rows:auto!important}
+div[style*="grid-template-columns"]{grid-template-columns:1fr!important;gap:14px!important}
+.grid.g2[style*="align-content"]{grid-template-columns:1fr 1fr!important}
+.card,.card.big,.card[style]{padding:14px 16px!important}
+.card h3{font-size:var(--h3)}
+.card.big p{font-size:var(--body);line-height:1.4}
+ul.b li{padding-left:18px;margin:6px 0}
+ul.b li:before{width:7px;height:7px}
+.dense{--body:var(--bodyM)}
+.stat .big{font-size:34px}.stat .cap{font-size:15px;margin-top:6px}
+.tl{padding:10px 13px}.tl .d{font-size:14px}.tl .t{font-size:15.5px}
+.legend{font-size:14px}
+.metric{min-height:0;padding:12px}.metric .v{font-size:30px}.metric .l{font-size:14.5px}
+.small{font-size:13px}
+.callout{padding:10px 14px}
+.step{gap:12px}.num{width:40px;height:40px;font-size:21px}
+.tagline{font-size:14px}
+div[style*="display:flex"]{flex-direction:column!important;gap:6px!important}
+div[style*="flex:1"]{flex:none!important}
+.arrow{font-size:34px;height:30px;line-height:30px;transform:rotate(90deg)}
+.q{padding:10px 12px;gap:12px}.q .num{width:34px;height:34px;font-size:18px}.q p{font-size:var(--body);padding-top:2px}
+dl.gl{grid-template-columns:1fr;gap:8px}
+dl.gl dt{font-size:calc(var(--body)*1.05)}dl.gl dd{font-size:calc(var(--body)*.92)}
+.warn,.urg{padding:14px 16px}.warn h3,.urg h3{font-size:var(--h3)}.warn li,.urg li{font-size:var(--body)}
+div[style*="height:440px"]{height:230px!important;max-width:300px;margin:0 auto}
+table.t,table.t tbody,table.t tr,table.t td{display:block;width:100%}
+table.t tbody>tr:first-child{display:none}
+table.t tr{background:var(--card)!important;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:10px 14px}
+table.t td,table.t tr:nth-child(even) td{background:transparent;border:0;padding:4px 0}
+table.t.roomy td,table.t td{padding:4px 0}
+table.t td:before{content:attr(data-l);display:block;font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:1px}
+table.t td:first-child:before,table.t td[data-l=""]:before{display:none}
+table.t td.idx{font-size:0;padding:0 0 2px}
+table.t td.idx:before{display:block;content:"Alerta " attr(data-n);font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin:0}
+#prog{display:block}
+#ui{left:50%;right:auto;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));gap:2px;
+  background:rgba(15,23,32,.93);border-radius:28px;padding:4px 6px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+#ui button{border:0;background:transparent;font-size:28px;line-height:1;padding:6px 16px;min-width:52px;min-height:44px;color:#e5e7eb}
+#ui .tx,#ui .hint{display:none}#ui .ic{display:inline}
+#ct{min-width:64px;text-align:center;font-size:15px;color:#fff;font-weight:600}
+}
+</style></head><body><div id="prog"></div><div id="stage"><section class="slide cover">
+<div class="tag">Para conversar con su médico</div>
+<h1>Entendiendo sus resultados</h1>
+<div class="sub">Su diagnóstico y lo que sigue, explicado en palabras sencillas</div>
+<div class="fine">Paciente A Mujer QRM. Esta explicación es general y no reemplaza la consulta con su médico.</div>
+<div class="credit">Desarrollador de la plataforma: Miguel Angel Guerrero - D. Industrial - Esp. Gerencia de Diseño - Esp. Diseño y Creación IA</div></section><section class="slide std"><h2>Lo más importante, en pocas palabras</h2><div class="bar"></div><div class="content">
+<div class="grid g2" style="gap:16px">
+ <div class="card big step"><div class="num">1</div><div><h3>Le encontraron un cáncer en la tiroides</h3><p>Es de tipo <b>papilar</b>, el más frecuente entre los cánceres de tiroides.</p></div></div>
+ <div class="card big step"><div class="num">2</div><div><h3>Ya fue operada</h3><p>Le quitaron toda la glándula tiroides y los ganglios de la zona central del cuello.</p></div></div>
+ <div class="card big step"><div class="num">3</div><div><h3>Algunos ganglios tenían células del tumor</h3><p>Por eso su médico quiere dar un tratamiento adicional y vigilarla de cerca.</p></div></div>
+ <div class="card big step"><div class="num">4</div><div><h3>Lo que sigue: medicina nuclear</h3><p>Allí decidirán si necesita <b>yodo radiactivo</b>, un tratamiento complementario.</p></div></div>
+</div>
+<div class="callout" style="margin-top:18px;font-size:calc(22px*var(--k,1))">En general, este tipo de cáncer responde muy bien al tratamiento. Su caso necesita un seguimiento cercano, y su equipo médico le dirá cómo.</div></div><div class="foot"><div class="fl"><span>Explicación para la paciente · Caso ejemplo · No reemplaza la consulta con su médico</span><span>2 / 11</span></div><div class="credit">Desarrollador de la plataforma: Miguel Angel Guerrero - D. Industrial - Esp. Gerencia de Diseño - Esp. Diseño y Creación IA</div></div></section><section class="slide std"><h2>¿Qué es la tiroides y qué hace?</h2><div class="bar"></div><div class="content">
+<div style="display:grid;grid-template-columns:1.5fr 1fr;gap:34px;align-items:center">
+ <div>
+  <ul class="b" style="font-size:calc(25px*var(--k,1))">
+   <li>La <b>tiroides</b> es una glándula con forma de mariposa, en la parte baja del cuello. Fabrica hormonas que controlan la energía del cuerpo: el ritmo del corazón, la temperatura y el uso de las calorías.</li>
+   <li>Detrás de ella hay cuatro glándulas muy pequeñas, las <b>paratiroides</b> (los puntos oscuros del dibujo). Mantienen el <b>calcio</b> de la sangre en su nivel.</li>
+   <li>Sin tiroides, tomará todos los días una pastilla de <b>hormona tiroidea</b> (levotiroxina). Su médico ajusta la dosis.</li>
+  </ul></div>
+ <div style="height:440px"><svg viewBox="0 0 320 275" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dibujo de la tiroides">
+<ellipse cx="105" cy="115" rx="52" ry="82" transform="rotate(-14 105 115)" fill="#f4b9a1" stroke="#d9835f" stroke-width="3"/>
+<ellipse cx="215" cy="115" rx="52" ry="82" transform="rotate(14 215 115)" fill="#f4b9a1" stroke="#d9835f" stroke-width="3"/>
+<rect x="128" y="108" width="64" height="30" rx="14" fill="#f4b9a1" stroke="#d9835f" stroke-width="3"/>
+<rect x="144" y="150" width="32" height="90" rx="8" fill="#cfe5e3" stroke="#6aa6a3" stroke-width="3"/>
+<g fill="#235f66"><circle cx="96" cy="68" r="6"/><circle cx="104" cy="150" r="6"/><circle cx="224" cy="68" r="6"/><circle cx="216" cy="150" r="6"/></g>
+<text x="160" y="14" text-anchor="middle" font-family="Segoe UI,Arial" font-size="15" fill="#a3411b" font-weight="700">Tiroides</text>
+<text x="160" y="266" text-anchor="middle" font-family="Segoe UI,Arial" font-size="15" fill="#235f66">Tráquea</text></svg></div></div></div><div class="foot"><div class="fl"><span>Explicación para la paciente · Caso ejemplo · No reemplaza la consulta con su médico</span><span>3 / 11</span></div><div class="credit">Desarrollador de la plataforma: Miguel Angel Guerrero - D. Industrial - Esp. Gerencia de Diseño - Esp. Diseño y Creación IA</div></div></section><section class="slide std"><h2>Cómo llegamos al diagnóstico</h2><div class="bar"></div><div class="content">
+<div style="display:flex;gap:10px;align-items:stretch">
+ <div class="card big" style="flex:1"><span class="tagline">1</span><h3>Ecografía</h3><p>Se vio un <b>nódulo</b> (un bulto) de unos 3 cm en el lado izquierdo de la tiroides.</p></div>
+ <div class="arrow">›</div>
+ <div class="card big" style="flex:1"><span class="tagline">2</span><h3>Punción con aguja fina</h3><p>Se tomó una muestra. El resultado fue <b>dudoso</b>: no se podía saber si era benigno o maligno.</p></div>
+ <div class="arrow">›</div>
+ <div class="card big" style="flex:1"><span class="tagline">3</span><h3>Cirugía</h3><p>Se retiró la tiroides completa y los ganglios del centro del cuello.</p></div>
+ <div class="arrow">›</div>
+ <div class="card big" style="flex:1"><span class="tagline">4</span><h3>Estudio del tejido</h3><p>El laboratorio de patología lo examinó y <b>confirmó</b> el cáncer papilar de tiroides.</p></div>
+</div>
+<div class="callout" style="margin-top:22px;font-size:calc(22px*var(--k,1))">La punción puede dar resultados dudosos. Por eso, ante un resultado así y con una ecografía de sospecha, se recomienda operar y estudiar el tejido completo.</div></div><div class="foot"><div class="fl"><span>Explicación para la paciente · Caso ejemplo · No reemplaza la consulta con su médico</span><span>4 / 11</span></div><div class="credit">Desarrollador de la plataforma: Miguel Angel Guerrero - D. Industrial - Esp. Gerencia de Diseño - Esp. Diseño y Creación IA</div></div></section><section class="slide std"><h2>Lo que mostró el estudio de la cirugía</h2><div class="bar"></div><div class="content">
+<div class="grid g2" style="gap:16px">
+ <div class="card big"><span class="tagline good">Dato</span><h3>Tamaño: 3,5 cm</h3><p>Era un solo tumor, dentro de la tiroides y rodeado por una cápsula.</p></div>
+ <div class="card big"><span class="tagline good">Buena noticia</span><h3>Bordes limpios</h3><p>No quedó tumor visible en los bordes de lo que se retiró.</p></div>
+ <div class="card big"><span class="tagline good">Buena noticia</span><h3>No invadió lo de alrededor</h3><p>No se encontró tumor en los tejidos vecinos, como músculos o tráquea.</p></div>
+ <div class="card big"><span class="tagline">A tener en cuenta</span><h3>Ganglios: 11 de 24</h3><p>Tenían células del tumor, y en algunos pasaron la cubierta del ganglio.</p></div>
+</div>
+<div class="callout" style="margin-top:16px;font-size:calc(21px*var(--k,1))">Por esto su médico lo clasificó como de <b>riesgo alto de que vuelva</b>. No significa que no tenga solución: significa que su equipo será más cuidadoso con el tratamiento y el control.</div></div><div class="foot"><div class="fl"><span>Explicación para la paciente · Caso ejemplo · No reemplaza la consulta con su médico</span><span>5 / 11</span></div><div class="credit">Desarrollador de la plataforma: Miguel Angel Guerrero - D. Industrial - Esp. Gerencia de Diseño - Esp. Diseño y Creación IA</div></div></section><section class="slide std"><h2>¿Qué sigue?</h2><div class="bar"></div><div class="content">
+<div class="grid" style="gap:16px">
+ <div class="card big step"><div class="num">1</div><div><h3>Valoración en medicina nuclear</h3><p>Decidirán si necesita <b>yodo radiactivo</b>: una cápsula o un líquido que busca y elimina células de tiroides que pudieran haber quedado. Antes puede pedirle una dieta baja en yodo.</p></div></div>
+ <div class="card big step"><div class="num">2</div><div><h3>Exámenes de control</h3><p>Análisis de sangre (como <b>tiroglobulina</b> y <b>TSH</b>) y ecografías del cuello, para confirmar que todo esté limpio.</p></div></div>
+ <div class="card big step"><div class="num">3</div><div><h3>Hormona tiroidea de por vida</h3><p>Una pastilla diaria que reemplaza lo que hacía su tiroides. Su médico define la dosis y la ajusta con análisis.</p></div></div>
+</div></div><div class="foot"><div class="fl"><span>Explicación para la paciente · Caso ejemplo · No reemplaza la consulta con su médico</span><span>6 / 11</span></div><div class="credit">Desarrollador de la plataforma: Miguel Angel Guerrero - D. Industrial - Esp. Gerencia de Diseño - Esp. Diseño y Creación IA</div></div></section><section class="slide std"><h2>Su calcio: algo para vigilar</h2><div class="bar"></div><div class="content">
+<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:26px">
+ <div>
+  <ul class="b" style="font-size:calc(24px*var(--k,1))">
+   <li>Después de la cirugía, su calcio en sangre salió algo <b>bajo</b>: 7,8, cuando lo normal está entre 8,3 y 10,6.</li>
+   <li>Pasa con frecuencia: las paratiroides quedan «aturdidas» tras operar. Suele mejorar con el tiempo, pero necesita control.</li>
+   <li>Su <b>vitamina D</b> también estaba algo baja, y eso dificulta usar el calcio. La cirugía de estómago (manga gástrica) puede hacer que absorba peor el calcio y las vitaminas.</li>
+  </ul></div>
+ <div>
+  <div class="warn" style="margin-bottom:16px"><h3>Importante</h3><p style="font-size:calc(21px*var(--k,1));line-height:1.35">No cambie ni suspenda el calcio o la vitamina D por su cuenta. Hable antes con su médico.</p></div>
+  <div class="warn"><h3>Avise el mismo día si siente</h3><ul class="b"><li>Hormigueo en labios, manos o pies</li><li>Calambres o espasmos musculares</li></ul></div>
+ </div></div></div><div class="foot"><div class="fl"><span>Explicación para la paciente · Caso ejemplo · No reemplaza la consulta con su médico</span><span>7 / 11</span></div><div class="credit">Desarrollador de la plataforma: Miguel Angel Guerrero - D. Industrial - Esp. Gerencia de Diseño - Esp. Diseño y Creación IA</div></div></section><section class="slide std"><h2>Otros resultados</h2><div class="bar"></div><div class="content">
+<div class="grid g2" style="gap:16px">
+ <div class="card big"><h3>Tomografía de tórax</h3><p>El informe salió <b>normal</b>: no menciona lesiones en los pulmones ni en la zona central del pecho. Su médico confirmará el resultado completo.</p></div>
+ <div class="card big"><h3>Vesícula</h3><p>Tiene piedras pequeñas (cálculos), sin inflamación. Pueden causar dolor y aparecen más al bajar mucho de peso. Pregunte si necesita tratamiento.</p></div>
+ <div class="card big"><h3>Hígado</h3><p>Se ve un poco de grasa, en grado leve. Es frecuente y se maneja con alimentación y control.</p></div>
+ <div class="card big"><h3>Análisis de sangre</h3><p>Los glóbulos blancos (las defensas) salieron un poco bajos antes de la cirugía. Conviene repetirlos antes del yodo radiactivo.</p></div>
+</div></div><div class="foot"><div class="fl"><span>Explicación para la paciente · Caso ejemplo · No reemplaza la consulta con su médico</span><span>8 / 11</span></div><div class="credit">Desarrollador de la plataforma: Miguel Angel Guerrero - D. Industrial - Esp. Gerencia de Diseño - Esp. Diseño y Creación IA</div></div></section><section class="slide std"><h2>Preguntas para llevar a su cita</h2><div class="bar"></div><div class="content"><div class="grid g2" style="gap:14px"><div class="q"><div class="num">1</div><p>¿Revisaron el ganglio del lado izquierdo del cuello que se vio antes de la cirugía? ¿Necesito una ecografía de control?</p></div><div class="q"><div class="num">2</div><p>¿Cómo está mi calcio hoy? ¿Debo seguir con calcio y vitamina D, y hasta cuándo?</p></div><div class="q"><div class="num">3</div><p>¿Estoy tomando levotiroxina? ¿Qué dosis, y cómo la tomo si me operaron del estómago?</p></div><div class="q"><div class="num">4</div><p>¿Cuándo es la cita de medicina nuclear y cómo me preparo?</p></div><div class="q"><div class="num">5</div><p>¿Qué hacemos con las piedras de la vesícula?</p></div><div class="q"><div class="num">6</div><p>¿Debo repetir el hemograma (mis defensas)?</p></div></div></div><div class="foot"><div class="fl"><span>Explicación para la paciente · Caso ejemplo · No reemplaza la consulta con su médico</span><span>9 / 11</span></div><div class="credit">Desarrollador de la plataforma: Miguel Angel Guerrero - D. Industrial - Esp. Gerencia de Diseño - Esp. Diseño y Creación IA</div></div></section><section class="slide std"><h2>Palabras que quizás escuche</h2><div class="bar"></div><div class="content"><dl class="gl"><div><dt>Nódulo</dt><dd>Un bulto dentro de la tiroides.</dd></div><div><dt>Punción (BACAF)</dt><dd>Muestra tomada con aguja fina, guiada por ecografía.</dd></div><div><dt>Papilar</dt><dd>El tipo más común de cáncer de tiroides; suele crecer despacio.</dd></div><div><dt>Ganglio</dt><dd>Pequeña estación del sistema de defensas, a donde puede llegar primero este cáncer.</dd></div><div><dt>Tiroidectomía</dt><dd>Cirugía para quitar la tiroides.</dd></div><div><dt>Yodo radiactivo</dt><dd>Tratamiento en cápsula o líquido que destruye células de tiroides.</dd></div><div><dt>Tiroglobulina</dt><dd>Proteína que solo fabrican células de tiroides; sirve para vigilar.</dd></div><div><dt>TSH</dt><dd>Hormona que le indica a la tiroides cuánto trabajar; sirve para ajustar la dosis.</dd></div><div><dt>Paratiroides</dt><dd>Cuatro glándulas pequeñas que controlan el calcio.</dd></div><div><dt>Patología</dt><dd>Estudio del tejido retirado, al microscopio.</dd></div></dl></div><div class="foot"><div class="fl"><span>Explicación para la paciente · Caso ejemplo · No reemplaza la consulta con su médico</span><span>10 / 11</span></div><div class="credit">Desarrollador de la plataforma: Miguel Angel Guerrero - D. Industrial - Esp. Gerencia de Diseño - Esp. Diseño y Creación IA</div></div></section><section class="slide std"><h2>Cuándo consultar pronto</h2><div class="bar"></div><div class="content">
+<div class="grid g2" style="gap:22px">
+ <div class="warn"><h3>Avise a su médico el mismo día</h3><ul class="b">
+  <li>Hormigueo en labios, manos o pies</li><li>Calambres o espasmos musculares</li>
+  <li>Fiebre, o la herida roja, caliente o con secreción</li><li>Dolor en el abdomen que va y viene</li></ul></div>
+ <div class="urg"><h3>Vaya a urgencias</h3><ul class="b">
+  <li>Dificultad para respirar o para tragar</li><li>Hinchazón rápida del cuello</li>
+  <li>Convulsiones o desmayo</li>
+  <li>Dolor fuerte arriba a la derecha del abdomen, con fiebre, vómitos o piel y ojos amarillos</li></ul></div>
+</div>
+<div class="callout" style="margin-top:22px;font-size:calc(20px*var(--k,1))">Esta presentación es una explicación general de un caso ejemplo. No reemplaza la consulta con su médico, que es quien decide su tratamiento.</div></div><div class="foot"><div class="fl"><span>Explicación para la paciente · Caso ejemplo · No reemplaza la consulta con su médico</span><span>11 / 11</span></div><div class="credit">Desarrollador de la plataforma: Miguel Angel Guerrero - D. Industrial - Esp. Gerencia de Diseño - Esp. Diseño y Creación IA</div></div></section></div><div id="ui"><button id="prev" aria-label="Anterior"><span class="tx">&larr; Anterior</span><span class="ic">&lsaquo;</span></button><span id="ct"></span><button id="next" aria-label="Siguiente"><span class="tx">Siguiente &rarr;</span><span class="ic">&rsaquo;</span></button><span class="hint" style="opacity:.6">Teclas: &larr; &rarr; · F pantalla completa</span></div><script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,st=document.getElementById('stage'),
+      ct=document.getElementById('ct'),pg=document.getElementById('prog'),
+      mq=window.matchMedia('(max-width:1000px),(max-height:520px)'),tick=false;
+  [].forEach.call(document.querySelectorAll('table.t'),function(t){
+    var hs=[].map.call(t.rows[0].cells,function(c){return c.textContent.trim()});
+    for(var r=1;r<t.rows.length;r++)[].forEach.call(t.rows[r].cells,function(c,k){
+      c.setAttribute('data-l',(hs[0]==='#'&&k===1)?'':(hs[k]||''));
+      if(k===0&&hs[0]==='#'){c.classList.add('idx');c.setAttribute('data-n',c.textContent.trim());}
+    });
+  });
+  function mob(){return mq.matches}
+  function fit(){if(mob()){st.style.removeProperty('--s');return}
+    st.style.setProperty('--s',Math.min(innerWidth/1280,(innerHeight-44)/720));}
+  function label(){ct.textContent=(i+1)+' / '+slides.length;}
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(el,k){el.classList.toggle('active',k===i)});label();history.replaceState(null,'','#'+(i+1));}
+  function cur(){var y=innerHeight*.4,k=0;for(var j=0;j<slides.length;j++){if(slides[j].getBoundingClientRect().top<=y)k=j}return k}
+  function onScroll(){tick=false;if(!mob())return;i=cur();label();
+    var h=document.documentElement.scrollHeight-innerHeight;
+    pg.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';history.replaceState(null,'','#'+(i+1));}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+  function go(n){n=Math.max(0,Math.min(slides.length-1,n));
+    if(mob()){i=n;label();slides[n].scrollIntoView({behavior:'smooth',block:'start'})}else show(n)}
+  function prev(){if(mob()){var c=cur();go(slides[c].getBoundingClientRect().top<-20?c:c-1)}else show(i-1)}
+  function next(){if(mob())go(cur()+1);else show(i+1)}
+  function layout(){fit();if(mob()){label();setTimeout(function(){slides[i].scrollIntoView();onScroll()},0)}else show(i)}
+  if(mq.addEventListener)mq.addEventListener('change',layout);else mq.addListener(layout);
+  addEventListener('resize',fit);
+  addEventListener('keydown',function(e){
+    if(mob())return;
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();show(i+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();show(i-1)}
+    else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  });
+  document.getElementById('prev').onclick=prev;
+  document.getElementById('next').onclick=next;
+  var x0=null;
+  addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null||mob()){x0=null;return}
+    var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(i+(d<0?1:-1));x0=null},{passive:true});
+  i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+  layout();
+})();
+</script></body></html>
